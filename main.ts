@@ -28,6 +28,9 @@ function validate(line: string): void {
   if (line.includes("\n")) {
     throw new Error("entry must be a single text message (one line)");
   }
+  if (line !== line.trim()) {
+    throw new Error("entry must not have leading or trailing white space");
+  }
 }
 
 function main(): void {
@@ -35,7 +38,8 @@ function main(): void {
   const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, LINE, "utf8");
-  console.log(`wrote ${[...LINE].length} chars to ${out}`);
+  const used = [...LINE].length;
+  console.log(`wrote ${used}/${MAX_CHARS} chars (${MAX_CHARS - used} spare) to ${out}`);
   console.log(LINE);
 }
 
